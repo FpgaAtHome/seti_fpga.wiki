@@ -1,5 +1,25 @@
+## **_Quick Start_**
 
-## Road Map
+##### First, make sure you have the following installed:
+* LabVIEW 2014 (32-bit) - English
+ * http://ftp.ni.com/evaluation/labview/ekit/other/downloader/2014LV-WinEng_downloader.exe
+* LabVIEW 2014 FPGA Module
+ * http://ftp.ni.com/evaluation/labview/ekit/other/downloader/2014FPGA-Eng_downloader.exe
+* LabVIEW 2014 FPGA Module Xilinx Tools 14.7
+ * http://www.ni.com/download/labview-fpga-module-2014/4845/en/
+* LabView Unit Test Framework Toolkit
+ * http://ftp.ni.com/evaluation/labview/ekit/other/downloader/2014UTF_downloader.exe
+
+##### Then, open this project:
+* seti_labview/src/seti_labview.lvproj
+
+##### Open these 2 VIs:
+* FpgaExercisor\Do-Fft-Fpga-Top-Level.vi
+* 7953\Fft-16.vi
+
+##### Run it in "Simulation Mode"
+
+## **_Road Map_**
 
 * Make LabView Fpga code support multiple FFT lengths
 * Determine how many FFT lengths can be supported by each selected target Fpga
@@ -11,7 +31,7 @@
 * Expand the project to do the FFT and the GetPowerSpectrum function.
 * Expand the project to do the ChirpData before the FFT operation, which will also include the GetPowerSpectrum function.
 
-## Current State of Things
+## **_Current State of Things_**
 
 The C++ application located at the following location:
 * seti_boinc\client\win_build\seti_boinc.sln
@@ -33,7 +53,7 @@ The C++ code will currently only call the LabView Fpga code - via the Seti_LabVi
 
 The goal is to have this C++ code call the LabView Fpga for as many FFT lengths as is feasible to improve the performance of the entire calculation.
 
-### LabView Code
+## **_LabView Code_**
 
 Open the LabView project, and you will see 3 files which serve as the "interface" between the C++ code and the LabView code in the "FpgaInterface" folder:
 * InitializeFpga.vi
@@ -46,7 +66,7 @@ If you open the 'CalcData.vi' vi, you will see a vi which does the following:
 3. A FIFO transfer reading the results of the Fft from the Fpga.
 4. Converts the output array from a packed-U64 into an array of complex single-precision floating point numbers suitable for the C++ code to use.
 
-## Repository Map
+## **_Repository Map_**
 
 LabView Fpga Code is located here:
 * seti_labview/src/seti_labview.lvproj
