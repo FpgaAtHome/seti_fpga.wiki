@@ -1,18 +1,13 @@
-Welcome to the seti_fpga wiki!
 
-Current Issues:
- * When running seti_boinc with a live Fpga, something is wrong with the LabView Dll (Seti_Labview.dll) and it hangs on a second call to the Fpga.
+## Road Map
 
-[[Analysis of Code]]
+## Current State of Things
 
-LabVIEW
+## Repository Map
 
-open the project located here:
-
-seti_labview/src/seti_labview.lvproj
-
-Then open the vi:
+LabView Fpga Code is located here:
+* seti_labview/src/seti_labview.lvproj
 
 FpgaExercisor\Do-Fft-Fpga-Top-Level.vi
 
-That vi will call the Fpga version to calculate the Fft
+[[Analysis of Code]]
