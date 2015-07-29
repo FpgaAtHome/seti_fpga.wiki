@@ -7,7 +7,7 @@
  * http://ftp.ni.com/evaluation/labview/ekit/other/downloader/2014FPGA-Eng_downloader.exe
 * LabVIEW 2014 FPGA Module Xilinx Tools 14.7
  * http://www.ni.com/download/labview-fpga-module-2014/4845/en/
-* LabView Unit Test Framework Toolkit
+* LabVIEW Unit Test Framework Toolkit
  * http://ftp.ni.com/evaluation/labview/ekit/other/downloader/2014UTF_downloader.exe
 
 ##### Then, open this project:
@@ -21,12 +21,12 @@
 
 ## **_Road Map_**
 
-* Make LabView Fpga code support multiple FFT lengths
-* Determine how many FFT lengths can be supported by each selected target Fpga
+* Make LabVIEW FPGA code support multiple FFT lengths
+* Determine how many FFT lengths can be supported by each selected target FPGA
 ** Right now we are targeting:
 *** PXI-7953R (only because I have one laying around)
-*** PXIe-6592 (looks like the best Fpga currently supported by LabView)
-* Send the data on which the FFT is performed to the Fpga only once.
+*** PXIe-6592 (looks like the best FPGA currently supported by LabVIEW)
+* Send the data on which the FFT is performed to the FPGA only once.
 ** (Right now it is sent before each calculation)
 * Expand the project to do the FFT and the GetPowerSpectrum function.
 * Expand the project to do the ChirpData before the FFT operation, which will also include the GetPowerSpectrum function.
@@ -40,35 +40,35 @@ Open this project using Visual Studio 2005.  This project has dependencies which
 * boinc-old
 * boinc_depends_win_vs2005
 
-This C++ application has been configured to use the LabView dll called 'Seti_LabView.dll' which is located here:
+This C++ application has been configured to use the LabVIEW based DLL called 'Seti_LabView.dll' which is located here:
 * seti_labview\builds\seti_labview\Seti_LabView
 
-You can re-build this LabView DLL by opening the LabView project located here:
+You can re-build this LabVIEW based DLL by opening the LabVIEW project located here:
 * seti_labview/src/seti_labview.lvproj
 
-Make sure you open the Build specification called "Seti_LabView" and note that this is not an Fpga Build Specification.
+Make sure you open the Build specification called "Seti_LabView" and note that this is not an FPGA Build Specification.
 
-The C++ code will currently only call the LabView Fpga code - via the Seti_LabView.dll - in the case where the FFT Length is 16.  This can be seen at around line 611 of the file 'seti_boinc/client/analyzeFuncs.cpp'
+The C++ code will currently only call the LabVIEW FPGA code - via the Seti_LabView.dll - in the case where the FFT Length is 16.  This can be seen at around line 611 of the file 'seti_boinc/client/analyzeFuncs.cpp'
 * https://github.com/FpgaAtHome/seti_fpga/blob/master/seti_boinc/client/analyzeFuncs.cpp#L610
 
-The goal is to have this C++ code call the LabView Fpga for as many FFT lengths as is feasible to improve the performance of the entire calculation.
+The goal is to have this C++ code call the LabVIEW FPGA for as many FFT lengths as is feasible to improve the performance of the entire calculation.
 
-## **_LabView Code_**
+## **LabVIEW Code_**
 
-Open the LabView project, and you will see 3 files which serve as the "interface" between the C++ code and the LabView code in the "FpgaInterface" folder:
+Open the LabVIEW project, and you will see 3 files which serve as the "interface" between the C++ code and the LabVIEW code in the "FpgaInterface" folder:
 * InitializeFpga.vi
 * CalcData.vi
 * CloseFpga.vi
 
 If you open the 'CalcData.vi' vi, you will see a vi which does the following:
-1. Converts an input array of complex single-precision floating point numbers into an array of packed-U64 that is suitable for transfer to the Fpga.
-2. A FIFO transfer of the array generated in step one to inside the Fpga
-3. A FIFO transfer reading the results of the Fft from the Fpga.
+1. Converts an input array of complex single-precision floating point numbers into an array of packed-U64 that is suitable for transfer to the FPGA.
+2. A FIFO transfer of the array generated in step one to inside the FPGA
+3. A FIFO transfer reading the results of the FFT from the FPGA.
 4. Converts the output array from a packed-U64 into an array of complex single-precision floating point numbers suitable for the C++ code to use.
 
 ## **_Repository Map_**
 
-LabView Fpga Code is located here:
+LabVIEW FPGA Code is located here:
 * seti_labview/src/seti_labview.lvproj
 
 FpgaExercisor\Do-Fft-Fpga-Top-Level.vi
