@@ -59,10 +59,10 @@ Open the LabVIEW project, and you will see 3 files which serve as the "interface
 * CloseFpga.vi
 
 If you open the 'CalcData.vi' vi, you will see a vi which does the following:
-1. Converts an input array of complex single-precision floating point numbers into an array of packed-U64 that is suitable for transfer to the FPGA.
-1. A FIFO transfer of the array generated in step one to inside the FPGA
-1. A FIFO transfer reading the results of the FFT from the FPGA.
-1. Converts the output array from a packed-U64 into an array of complex single-precision floating point numbers suitable for the C++ code to use.
+* Converts an input array of complex single-precision floating point numbers into an array of packed-U64 that is suitable for transfer to the FPGA.
+* A FIFO transfer of the array generated in step one to inside the FPGA
+* A FIFO transfer reading the results of the FFT from the FPGA.
+* Converts the output array from a packed-U64 into an array of complex single-precision floating point numbers suitable for the C++ code to use.
 
 ## **_Repository Map_**
 
