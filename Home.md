@@ -15,21 +15,19 @@
 
 ##### Open these 2 VIs:
 * FpgaExercisor\Do-Fft-Fpga-Top-Level.vi
-* 7953\Fft-16.vi
+* 7953\Fft-16.vi (this should be renamed as more fft lengths are added)
 
 ##### Run it in "Simulation Mode"
 
 ## **_Road Map_**
 
-* Make LabVIEW FPGA code support multiple FFT lengths
-* Determine how many FFT lengths can be supported by each selected target FPGA
-** Right now we are targeting:
-*** PXI-7953R (only because I have one laying around)
-*** PXIe-6592 (looks like the best FPGA currently supported by LabVIEW)
-* Send the data on which the FFT is performed to the FPGA only once.
-** (Right now it is sent before each calculation)
-* Expand the project to do the FFT and the GetPowerSpectrum function.
-* Expand the project to do the ChirpData before the FFT operation, which will also include the GetPowerSpectrum function.
+* Make LabVIEW FPGA code support multiple FFT lengths:
+** Store the 1 million Complex Data Points into the FPGA RAM when the program loads
+** Read the data from FPGA RAM before calculating the FFT. (It currently passes in the 1 million Complex Data Points in to the FPGA for each call)
+* Add support for multiple FFT lengths.  We should start with the longer FFT lengths, as an FPGA will probably do much better than a CPU for long data sets that do not fit in a small L1 or L2 cache
+* Implement the "GetPowerSpectrum" function in the FPGA so that the C++ code can skip over the "GetPowerSpectrum" function
+* Implement the "ChirpData" function inside the FPGA.
+
 
 ## **_Current State of Things_**
 
