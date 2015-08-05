@@ -22,8 +22,8 @@
 ## **_Road Map_**
 
 * Make LabVIEW FPGA code support multiple FFT lengths:
-** Store the 1 million Complex Data Points into the FPGA RAM when the program loads
-** Read the data from FPGA RAM before calculating the FFT. (It currently passes in the 1 million Complex Data Points in to the FPGA for each call)
+ * Store the 1 million Complex Data Points into the FPGA RAM when the program loads
+ * Read the data from FPGA RAM before calculating the FFT. (It currently passes in the 1 million Complex Data Points in to the FPGA for each call)
 * Add support for multiple FFT lengths.  We should start with the longer FFT lengths, as an FPGA will probably do much better than a CPU for long data sets that do not fit in a small L1 or L2 cache
 * Implement the "GetPowerSpectrum" function in the FPGA so that the C++ code can skip over the "GetPowerSpectrum" function
 * Implement the "ChirpData" function inside the FPGA.
@@ -51,7 +51,7 @@ The C++ code will currently only call the LabVIEW FPGA code - via the Seti_LabVi
 
 The goal is to have this C++ code call the LabVIEW FPGA for as many FFT lengths as is feasible to improve the performance of the entire calculation.
 
-## **LabVIEW Code_**
+## **_LabVIEW Code_**
 
 Open the LabVIEW project, and you will see 3 files which serve as the "interface" between the C++ code and the LabVIEW code in the "FpgaInterface" folder:
 * InitializeFpga.vi
@@ -60,9 +60,9 @@ Open the LabVIEW project, and you will see 3 files which serve as the "interface
 
 If you open the 'CalcData.vi' vi, you will see a vi which does the following:
 1. Converts an input array of complex single-precision floating point numbers into an array of packed-U64 that is suitable for transfer to the FPGA.
-2. A FIFO transfer of the array generated in step one to inside the FPGA
-3. A FIFO transfer reading the results of the FFT from the FPGA.
-4. Converts the output array from a packed-U64 into an array of complex single-precision floating point numbers suitable for the C++ code to use.
+1. A FIFO transfer of the array generated in step one to inside the FPGA
+1. A FIFO transfer reading the results of the FFT from the FPGA.
+1. Converts the output array from a packed-U64 into an array of complex single-precision floating point numbers suitable for the C++ code to use.
 
 ## **_Repository Map_**
 
@@ -72,3 +72,8 @@ LabVIEW FPGA Code is located here:
 FpgaExercisor\Do-Fft-Fpga-Top-Level.vi
 
 [[Analysis of Code]]
+
+## **_Full LabVIEW Port_**
+
+There is another LabVIEW project available in this repository which can eventually turn into a full LabVIEW port of the SETI@Home project, it is located in the following directory:
+* seti_labview/LabViewTester
