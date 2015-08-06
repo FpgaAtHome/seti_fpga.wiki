@@ -1,5 +1,11 @@
+The main loop which processes the SETI@Home Work Unit starts on line 507 of the following file:
+* https://github.com/FpgaAtHome/seti_fpga/blob/master/seti_boinc/client/analyzeFuncs.cpp#L507
 
-Analysis of seti_analze
+The first thing this loop does is run "ChirpData" on the input set of Complex Data Points (Line 529)
+
+Then it calculates an FFT of a length which is specified in the "ChirpFftPairs" struct on the Chirped Data.
+
+After it runs a "GetPowerSpectrum" on the resulting data.
 
 ChirpData
 // What does ChirpData do?
